@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Futuristic Green-inspired color system - Dark Mode */
+    --background: 230 35% 7%;
+    --foreground: 0 0% 100%;
+
+    --card: 230 30% 12%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 230 30% 12%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 158 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 158 80% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 25% 20%;
+    --muted-foreground: 220 15% 65%;
+
+    --accent: 158 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 25% 20%;
+    --input: 230 25% 20%;
+    --ring: 158 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Futuristic green gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(158, 100%, 50%) 0%, hsl(158, 80%, 40%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(158, 100%, 60%) 0%, hsl(158, 100%, 50%) 100%);
+    --gradient-mesh: radial-gradient(at 0% 0%, hsl(158, 100%, 50%) 0px, transparent 50%),
+                     radial-gradient(at 100% 0%, hsl(158, 80%, 40%) 0px, transparent 50%),
+                     radial-gradient(at 100% 100%, hsl(158, 100%, 60%) 0px, transparent 50%),
+                     radial-gradient(at 0% 100%, hsl(158, 100%, 50%) 0px, transparent 50%);
+
+    /* Glass effect */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Glow effects */
+    --glow-primary: 0 0 20px hsl(158 100% 50% / 0.5), 0 0 40px hsl(158 100% 50% / 0.3);
+    --glow-accent: 0 0 20px hsl(158 100% 60% / 0.5), 0 0 40px hsl(158 100% 60% / 0.3);
+
+    /* Animation speeds */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Light mode support - automatically applied based on system preference */
+  @media (prefers-color-scheme: light) {
+    :root {
+      --background: 0 0% 98%;
+      --foreground: 230 35% 10%;
+
+      --card: 0 0% 100%;
+      --card-foreground: 230 35% 10%;
+
+      --popover: 0 0% 100%;
+      --popover-foreground: 230 35% 10%;
+
+      --primary: 158 100% 40%;
+      --primary-foreground: 0 0% 100%;
+
+      --secondary: 158 80% 35%;
+      --secondary-foreground: 0 0% 100%;
+
+      --muted: 220 15% 95%;
+      --muted-foreground: 220 15% 40%;
+
+      --accent: 158 100% 45%;
+      --accent-foreground: 0 0% 100%;
+
+      --destructive: 0 84.2% 60.2%;
+      --destructive-foreground: 0 0% 100%;
+
+      --border: 220 15% 90%;
+      --input: 220 15% 90%;
+      --ring: 158 100% 40%;
+
+      /* Gradients for light mode */
+      --gradient-primary: linear-gradient(135deg, hsl(158, 100%, 40%) 0%, hsl(158, 80%, 35%) 100%);
+      --gradient-accent: linear-gradient(135deg, hsl(158, 100%, 45%) 0%, hsl(158, 100%, 40%) 100%);
+      
+      /* Glass effect for light mode */
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(0, 0, 0, 0.1);
+
+      /* Glow effects for light mode */
+      --glow-primary: 0 0 15px hsl(158 100% 40% / 0.3), 0 0 30px hsl(158 100% 40% / 0.2);
+      --glow-accent: 0 0 15px hsl(158 100% 45% / 0.3), 0 0 30px hsl(158 100% 45% / 0.2);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cyber-grid {
+    background-image: 
+      linear-gradient(rgba(0, 255, 153, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 153, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform-origin: 0%;
+    z-index: 9999;
+    box-shadow: var(--glow-primary);
+  }
+}
